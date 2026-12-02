@@ -1,0 +1,11 @@
+import {execFileSync} from 'node:child_process';
+import {mkdirSync,copyFileSync,writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+const root=fileURLToPath(new URL('../',import.meta.url));const out=join(root,'dist');mkdirSync(out,{recursive:true});
+const signatures=['owner()','agent()','processor()','circuitId()','target()','remaining()','nextNonce()','active()','UNIT()','approvedRecipient(address)','execute(address,bytes,uint256)','pay(address,uint256)','step(uint256,bytes,bytes)'];
+const selectors=Object.fromEntries(signatures.map(s=>[s,execFileSync('cast',['sig',s],{encoding:'utf8'}).trim()]));
+for(const f of ['index.html','style.css','app.mjs','codec.mjs','motion.mjs','mechanics.mjs'])copyFileSync(join(root,'web',f),join(out,f));
+writeFileSync(join(out,'selectors.json'),JSON.stringify(selectors));
+writeFileSync(join(out,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n');
+console.log('Static site built in dist/');
