@@ -1,0 +1,15 @@
+{
+  "owner()": "0x8da5cb5b",
+  "agent()": "0xf5ff5c76",
+  "processor()": "0xce1b1d43",
+  "circuitId()": "0x030c9d5c",
+  "target()": "0xd4b83992",
+  "remaining()": "0x55234ec0",
+  "nextNonce()": "0xd69c3d30",
+  "active()": "0x02fb0c5e",
+  "UNIT()": "0x9d8e2177",
+  "approvedRecipient(address)": "0x2b9f39f6",
+  "execute(address,bytes,uint256)": "0xa04a0908",
+  "pay(address,uint256)": "0xc4076876",
+  "step(uint256,bytes,bytes)": "0xe8281a1a"
+}
