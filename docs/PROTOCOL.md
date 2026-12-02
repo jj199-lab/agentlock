@@ -1,0 +1,8 @@
+# Protocol evidence (2026-12-02)
+
+- Official draft TAP-02: https://github.com/TapeOutProtocol/TAPs/blob/main/TAPs/TAP-02.md — NAND opcode 0 + two big-endian u24 indices; LATCH opcode 1 + one u24; constants indices 0 and 1; LSB-first packed input/state; outputs are last signals. `step` returns new state then outputs. LATCH reads previous state and samples its input after the beat.
+- Official TAP-10 deployment table: https://github.com/TapeOutProtocol/TAPs/blob/main/TAPs/TAP-10.md — historical factory and beacon addresses on chain 196.
+- Independent historical fork report: https://github.com/NetLayerLabs/Cerebr/blob/main/TAPEOUT.md — factory createCPU, mint and tapeout fees, processor ABI and event details. Historical fees: deploy 0.0066 OKB, flat mint fee 0.00066 OKB per call, tapeout 0.0013 OKB. Not current quotes. Two mint calls (NAND and LATCH) are needed if starting with no materials; total historical protocol fees 0.00922 OKB plus transistor purchase costs and gas. No container required. No fees are hardcoded in the script.
+- Competitor: https://github.com/0xdopewilly/fusebox — existing agent payment controls, including cumulative spending; do not claim novelty merely for cumulative spending. Differentiate via strict contract-call parameter adapters, composable execution policies and adversarial evidence, still future work.
+
+No live RPC or Foundry run was performed in the build environment. The read script is an initial observation tool, not an authorization gate. Public sources disagree on nextId naming; use the actual event. The sample processor is not necessarily suitable for deployment. No private keys are required by any provided script.

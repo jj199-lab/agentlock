@@ -1,0 +1,133 @@
+No files changed, compilation skipped
+
+Ran 9 tests for test/AgentLockHardeningFork.t.sol:AgentLockHardeningForkTest
+[PASS] testBoundaryAndFlags() (gas: 11375642)
+Logs:
+  BEM deployment fee base units: 10000000
+  transistor contract: 0x9a3616b5371f661B9858128A2874d6A203293C24
+  NAND mint cost BEM: 1000000
+  LATCH mint cost BEM: 1000000
+  Total mint cost BEM: 2000000
+  fork processor: 0x4Cf4eDeA8d17635dE3289AfE6D32E884Cea93937
+  factory fee BEM base units: 10000000
+  mint flat fee BEM base units: 1000000
+  mint price BEM base units: 0
+  tapeout fee wei: 1300000000000000
+  circuit id: 1
+
+[PASS] testEvaluationGas() (gas: 523946)
+Logs:
+  BEM deployment fee base units: 10000000
+  transistor contract: 0x9a3616b5371f661B9858128A2874d6A203293C24
+  NAND mint cost BEM: 1000000
+  LATCH mint cost BEM: 1000000
+  Total mint cost BEM: 2000000
+  fork processor: 0x4Cf4eDeA8d17635dE3289AfE6D32E884Cea93937
+  factory fee BEM base units: 10000000
+  mint flat fee BEM base units: 1000000
+  mint price BEM base units: 0
+  tapeout fee wei: 1300000000000000
+  circuit id: 1
+  step plus checks gas: 521655
+
+[PASS] testHardeningBeaconChange() (gas: 782549)
+Logs:
+  BEM deployment fee base units: 10000000
+  transistor contract: 0x9a3616b5371f661B9858128A2874d6A203293C24
+  NAND mint cost BEM: 1000000
+  LATCH mint cost BEM: 1000000
+  Total mint cost BEM: 2000000
+  fork processor: 0x4Cf4eDeA8d17635dE3289AfE6D32E884Cea93937
+  factory fee BEM base units: 10000000
+  mint flat fee BEM base units: 1000000
+  mint price BEM base units: 0
+  tapeout fee wei: 1300000000000000
+  circuit id: 1
+
+[PASS] testHardeningCallbackAgent() (gas: 1118580)
+Logs:
+  BEM deployment fee base units: 10000000
+  transistor contract: 0x9a3616b5371f661B9858128A2874d6A203293C24
+  NAND mint cost BEM: 1000000
+  LATCH mint cost BEM: 1000000
+  Total mint cost BEM: 2000000
+  fork processor: 0x4Cf4eDeA8d17635dE3289AfE6D32E884Cea93937
+  factory fee BEM base units: 10000000
+  mint flat fee BEM base units: 1000000
+  mint price BEM base units: 0
+  tapeout fee wei: 1300000000000000
+  circuit id: 1
+
+[PASS] testHardeningPaymentRollback() (gas: 1520237)
+Logs:
+  BEM deployment fee base units: 10000000
+  transistor contract: 0x9a3616b5371f661B9858128A2874d6A203293C24
+  NAND mint cost BEM: 1000000
+  LATCH mint cost BEM: 1000000
+  Total mint cost BEM: 2000000
+  fork processor: 0x4Cf4eDeA8d17635dE3289AfE6D32E884Cea93937
+  factory fee BEM base units: 10000000
+  mint flat fee BEM base units: 1000000
+  mint price BEM base units: 0
+  tapeout fee wei: 1300000000000000
+  circuit id: 1
+
+[PASS] testHardeningRecovery() (gas: 206994)
+Logs:
+  BEM deployment fee base units: 10000000
+  transistor contract: 0x9a3616b5371f661B9858128A2874d6A203293C24
+  NAND mint cost BEM: 1000000
+  LATCH mint cost BEM: 1000000
+  Total mint cost BEM: 2000000
+  fork processor: 0x4Cf4eDeA8d17635dE3289AfE6D32E884Cea93937
+  factory fee BEM base units: 10000000
+  mint flat fee BEM base units: 1000000
+  mint price BEM base units: 0
+  tapeout fee wei: 1300000000000000
+  circuit id: 1
+
+[PASS] testSequential() (gas: 2588819)
+Logs:
+  BEM deployment fee base units: 10000000
+  transistor contract: 0x9a3616b5371f661B9858128A2874d6A203293C24
+  NAND mint cost BEM: 1000000
+  LATCH mint cost BEM: 1000000
+  Total mint cost BEM: 2000000
+  fork processor: 0x4Cf4eDeA8d17635dE3289AfE6D32E884Cea93937
+  factory fee BEM base units: 10000000
+  mint flat fee BEM base units: 1000000
+  mint price BEM base units: 0
+  tapeout fee wei: 1300000000000000
+  circuit id: 1
+
+[PASS] testVaultRevocationAndCaller() (gas: 1263038)
+Logs:
+  BEM deployment fee base units: 10000000
+  transistor contract: 0x9a3616b5371f661B9858128A2874d6A203293C24
+  NAND mint cost BEM: 1000000
+  LATCH mint cost BEM: 1000000
+  Total mint cost BEM: 2000000
+  fork processor: 0x4Cf4eDeA8d17635dE3289AfE6D32E884Cea93937
+  factory fee BEM base units: 10000000
+  mint flat fee BEM base units: 1000000
+  mint price BEM base units: 0
+  tapeout fee wei: 1300000000000000
+  circuit id: 1
+
+[PASS] testVaultSequence() (gas: 4811965)
+Logs:
+  BEM deployment fee base units: 10000000
+  transistor contract: 0x9a3616b5371f661B9858128A2874d6A203293C24
+  NAND mint cost BEM: 1000000
+  LATCH mint cost BEM: 1000000
+  Total mint cost BEM: 2000000
+  fork processor: 0x4Cf4eDeA8d17635dE3289AfE6D32E884Cea93937
+  factory fee BEM base units: 10000000
+  mint flat fee BEM base units: 1000000
+  mint price BEM base units: 0
+  tapeout fee wei: 1300000000000000
+  circuit id: 1
+
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 14.49s (27.89s CPU time)
+
+Ran 1 test suite in 21.42s (14.49s CPU time): 9 tests passed, 0 failed, 0 skipped (9 total tests)
