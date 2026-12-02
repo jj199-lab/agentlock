@@ -11,8 +11,8 @@ echo "block=$BLOCK"
 [[ $(cast code "$F" --rpc-url "$RPC" --block "$BLOCK") != 0x ]]
 echo 'factory implementation:'; cast storage "$F" "$S" --rpc-url "$RPC" --block "$BLOCK"
 echo 'circuit beacon implementation:'; call "$B" 'implementation()(address)'
-echo 'deploy fee wei:'; call "$F" 'deployFee()(uint256)'
-echo 'protocol fee wei:'; call "$F" 'protocolFee()(uint256)'
+echo 'deploy fee (BEM base units):'; call "$F" 'deployFee()(uint256)'
+echo 'protocol fee (BEM base units):'; call "$F" 'protocolFee()(uint256)'
 echo 'processor count:'; call "$F" 'cpuCount()(uint256)'
 P=$(call "$F" 'cpuAt(uint256)(address)' 0)
 echo "sample processor=$P"; call "$F" 'isCPU(address)(bool)' "$P"
