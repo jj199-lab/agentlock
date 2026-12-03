@@ -28,6 +28,10 @@ The offline browser compiler emits deterministic TAP-02 bytecode with a configur
 
 Local compiled-circuit replay, restricted-ABI JSON artifact verification and seven controlled regression fixtures. See [Arena](https://agentlock.gavriil.workers.dev/arena.html), [Regression Lab](https://agentlock.gavriil.workers.dev/regression.html) and [Threat model](https://agentlock.gavriil.workers.dev/threat-model.html). Synthetic Solidity predicate tests illustrate the same missing-recipient defect; not arbitrary Solidity analysis. Seven fixtures passed expected outcomes (7,340,032 cases; six injected defects detected), nine Arena scenarios and two Solidity tests passed at 0780a78/9fa5b98. Existing mainnet contracts unchanged.
 
+## Candidate circuit optimization
+
+Six optimized policies passed 6,291,456 local conformance cases with zero decision/state mismatches. Baseline cap 255: 213→164 elements. Fork gas validation pending; deployed circuit unchanged. See docs/OPTIMIZATION.md.
+
 ## Reproduce
 
 ```bash

@@ -497,5 +497,90 @@
     "solidityPassed": 2,
     "solidityRecipientFalseAllows": 9420,
     "scope": "Synthetic local defects; not deployed vulnerabilities"
+  },
+  "optimization": {
+    "source": "Operator Node run at 0381756",
+    "cases": 6291456,
+    "configurations": [
+      {
+        "cap": 1,
+        "originalGates": 239,
+        "optimizedGates": 178,
+        "originalNand": 231,
+        "optimizedNand": 170,
+        "originalBytes": 1649,
+        "optimizedBytes": 1222,
+        "cases": 1048576,
+        "falseAllows": 0,
+        "falseDenials": 0,
+        "stateMismatches": 0
+      },
+      {
+        "cap": 40,
+        "originalGates": 238,
+        "optimizedGates": 173,
+        "originalNand": 230,
+        "optimizedNand": 165,
+        "originalBytes": 1642,
+        "optimizedBytes": 1187,
+        "cases": 1048576,
+        "falseAllows": 0,
+        "falseDenials": 0,
+        "stateMismatches": 0
+      },
+      {
+        "cap": 60,
+        "originalGates": 236,
+        "optimizedGates": 177,
+        "originalNand": 228,
+        "optimizedNand": 169,
+        "originalBytes": 1628,
+        "optimizedBytes": 1215,
+        "cases": 1048576,
+        "falseAllows": 0,
+        "falseDenials": 0,
+        "stateMismatches": 0
+      },
+      {
+        "cap": 127,
+        "originalGates": 233,
+        "optimizedGates": 166,
+        "originalNand": 225,
+        "optimizedNand": 158,
+        "originalBytes": 1607,
+        "optimizedBytes": 1138,
+        "cases": 1048576,
+        "falseAllows": 0,
+        "falseDenials": 0,
+        "stateMismatches": 0
+      },
+      {
+        "cap": 254,
+        "originalGates": 233,
+        "optimizedGates": 179,
+        "originalNand": 225,
+        "optimizedNand": 171,
+        "originalBytes": 1607,
+        "optimizedBytes": 1229,
+        "cases": 1048576,
+        "falseAllows": 0,
+        "falseDenials": 0,
+        "stateMismatches": 0
+      },
+      {
+        "cap": 255,
+        "originalGates": 213,
+        "optimizedGates": 164,
+        "originalNand": 205,
+        "optimizedNand": 156,
+        "originalBytes": 1467,
+        "optimizedBytes": 1124,
+        "cases": 1048576,
+        "falseAllows": 0,
+        "falseDenials": 0,
+        "stateMismatches": 0
+      }
+    ],
+    "forkGasStatus": "pending"
   }
 }
