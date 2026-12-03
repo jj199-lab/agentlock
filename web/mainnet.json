@@ -1,6 +1,6 @@
 {
   "chainId": 196,
-  "source": "Operator browser journal; independent receipt verification pending",
+  "source": "Operator browser journal; all 10 receipts and initial state subsequently checked by operator using scripts/verify_mainnet.py",
   "owner": "0x1c78d228f991310939e8a6d7bb1f3d608a2c31ca",
   "agent": "0xad68b2bf371ac27488f358d4e2707f195e46584b",
   "transistor": "0x6f1c85276258ac5a778778f73839c4ccf2b8b7fc",

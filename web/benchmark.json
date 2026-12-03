@@ -1,0 +1,83 @@
+{
+  "source": "Operator-supplied successful Foundry output at commit 33be1ea; reproducible locally, not independently audited",
+  "chainId": 196,
+  "block": 77543004,
+  "measurement": "External call-region gas, not full transaction gas",
+  "passed": 9,
+  "failed": 0,
+  "scenarios": [
+    {
+      "scenario": "Authorized payment",
+      "tapeout": 613367,
+      "solidity": 80021,
+      "extra": 533346
+    },
+    {
+      "scenario": "Unauthorized caller",
+      "tapeout": 567481,
+      "solidity": 32878,
+      "extra": 534603
+    },
+    {
+      "scenario": "Exact budget",
+      "tapeout": 612162,
+      "solidity": 80021,
+      "extra": 532141
+    },
+    {
+      "scenario": "Future nonce",
+      "tapeout": 567515,
+      "solidity": 32915,
+      "extra": 534600
+    },
+    {
+      "scenario": "Over budget",
+      "tapeout": 567977,
+      "solidity": 35069,
+      "extra": 532908
+    },
+    {
+      "scenario": "Unauthorized recipient",
+      "tapeout": 567490,
+      "solidity": 32890,
+      "extra": 534600
+    },
+    {
+      "scenario": "Revoked agent",
+      "tapeout": 567504,
+      "solidity": 32901,
+      "extra": 534603
+    },
+    {
+      "scenario": "Wrong target",
+      "tapeout": 564602,
+      "solidity": 29999,
+      "extra": 534603
+    },
+    {
+      "scenario": "Zero amount",
+      "tapeout": 567452,
+      "solidity": 32929,
+      "extra": 534523
+    }
+  ],
+  "compiler": {
+    "commit": "8499d48",
+    "cases": 329555,
+    "caps": [
+      1,
+      40,
+      127,
+      254,
+      255
+    ],
+    "baselineByteEquality": true
+  },
+  "mainnet": {
+    "deploymentReceipts": 10,
+    "executionGas": 610592,
+    "executionFeeWei": "928099840000000",
+    "readOnlyCases": 9,
+    "readOnlyPassed": 9
+  }
+}
