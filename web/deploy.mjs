@@ -46,7 +46,7 @@ function load(raw){
  assert(v[3].data==='0x1b2ef1ca'+word(0)+word(205)&&v[4].data==='0x1b2ef1ca'+word(1)+word(8),'Mint mismatch');
  assert(v[8].data==='0xb33480ca'+addr(O)+word(1),'Recipient mismatch');
  assert(v[5].data.slice(10,202)===word(96)+word(12)+word(1),'Tapeout ABI mismatch');
- const n=Number(BigInt('0x'+v[5].data.slice(202,266)));assert(n===1491,'Netlist length mismatch');
+ const n=Number(BigInt('0x'+v[5].data.slice(202,266)));assert(n===1467,'Netlist length mismatch');
  const suffix=v[7].data.slice(-512);assert(suffix===addr(v[5].to)+word(1)+HASH+addr(CB)+addr(CI)+addr(A)+addr(t[6].contractAddress)+word(100),'Vault arguments mismatch');
  return v;
 }
@@ -55,7 +55,7 @@ async function verifyCircuit(){
  const info=await call(p,(await sig('circuitInfo(uint256)'))+word(journal.id));
  assert(info==='0x'+word(12)+word(1)+word(8)+word(213),'Circuit metadata mismatch');
  const r=await call(p,(await sig('netlist(uint256)'))+word(journal.id));
- const n=Number(BigInt('0x'+r.slice(66,130)));assert(n===1491,'Netlist length mismatch');
+ const n=Number(BigInt('0x'+r.slice(66,130)));assert(n===1467,'Netlist length mismatch');
  assert(eq(await rpc('web3_sha3',['0x'+r.slice(130,130+n*2)]),'0x'+HASH),'Netlist hash mismatch');
 }
 async function build(){
@@ -96,7 +96,7 @@ async function receipt(){
  journal.receipts.push({step:i+1,hash:pending.hash,block:r.blockNumber,gasUsed:r.gasUsed});journal.pending=null;save();status(i===9?'Deployment verified. Copy journal and vault address.':'Confirmed '+names[i]+'. Prepare next transaction.');
 }
 async function action(fn){if(busy)return;busy=true;render();try{await fn()}catch(e){status('STOP: '+e.message)}finally{busy=false;render()}}
-$('manifest').onchange=()=>action(async()=>{prepared=null;manifest=null;const file=$('manifest').files[0];assert(file,'Choose manifest');const m=load(JSON.parse(await file.text()));const n=1491;assert(eq(await rpc('web3_sha3',['0x'+m[5].data.slice(266,266+n*2)]),'0x'+HASH),'Manifest netlist mismatch');manifest=m;status('Manifest accepted. Use only trusted local compiled bytecode.');});
+$('manifest').onchange=()=>action(async()=>{prepared=null;manifest=null;const file=$('manifest').files[0];assert(file,'Choose manifest');const m=load(JSON.parse(await file.text()));const n=1467;assert(eq(await rpc('web3_sha3',['0x'+m[5].data.slice(266,266+n*2)]),'0x'+HASH),'Manifest netlist mismatch');manifest=m;status('Manifest accepted. Use only trusted local compiled bytecode.');});
 $('connect').onclick=()=>action(async()=>{await rpc('eth_requestAccounts');await context();ready=true;status('Owner connected.');});
 $('next').onclick=()=>action(async()=>{prepared=null;assert(manifest,'Load rehearsal manifest first');prepared=await build();$('preview').textContent=JSON.stringify({operation:names[prepared.step],...prepared},null,2);status('Inspect transaction. No signature requested yet.');});
 $('send').onclick=()=>action(async()=>{const old=prepared;prepared=null;assert(old,'Prepare transaction first');const fresh=await build();assert(JSON.stringify(fresh.tx)===JSON.stringify(old.tx)&&fresh.step===old.step,'Transaction changed; prepare again');assert(BigInt(fresh.gas)*BigInt(fresh.price)<=2n*BigInt(old.gas)*BigInt(old.price),'Gas cost changed; prepare again');journal.pending={step:fresh.step,hash:null};save();try{journal.pending.hash=await rpc('eth_sendTransaction',[fresh.tx]);save()}catch(e){if(e.code===4001){journal.pending=null;save()}else{journal.blocked='Unknown submission status; check wallet activity before continuing';save()}throw e}await receipt();});
