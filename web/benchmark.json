@@ -344,5 +344,158 @@
         "after": 0
       }
     ]
+  },
+  "regression": {
+    "source": "Operator Node run at 0780a78; Foundry run at 9fa5b98",
+    "cases": 7340032,
+    "fixtures": [
+      {
+        "name": "clean",
+        "cases": 1048576,
+        "gates": 238,
+        "falseAllows": 0,
+        "falseDenials": 0,
+        "stateMismatches": 0,
+        "firstWitness": null,
+        "verdict": "MATCH"
+      },
+      {
+        "name": "recipient",
+        "cases": 1048576,
+        "gates": 238,
+        "falseAllows": 9420,
+        "falseDenials": 0,
+        "stateMismatches": 9420,
+        "firstWitness": {
+          "budget": 1,
+          "amount": 1,
+          "flags": 11,
+          "expected": {
+            "allow": false,
+            "next": 1
+          },
+          "actual": {
+            "allow": true,
+            "next": 0
+          }
+        },
+        "verdict": "SPECIFICATION_MISMATCH"
+      },
+      {
+        "name": "nonce",
+        "cases": 1048576,
+        "gates": 238,
+        "falseAllows": 9420,
+        "falseDenials": 0,
+        "stateMismatches": 9420,
+        "firstWitness": {
+          "budget": 1,
+          "amount": 1,
+          "flags": 7,
+          "expected": {
+            "allow": false,
+            "next": 1
+          },
+          "actual": {
+            "allow": true,
+            "next": 0
+          }
+        },
+        "verdict": "SPECIFICATION_MISMATCH"
+      },
+      {
+        "name": "caller",
+        "cases": 1048576,
+        "gates": 238,
+        "falseAllows": 9420,
+        "falseDenials": 0,
+        "stateMismatches": 9420,
+        "firstWitness": {
+          "budget": 1,
+          "amount": 1,
+          "flags": 14,
+          "expected": {
+            "allow": false,
+            "next": 1
+          },
+          "actual": {
+            "allow": true,
+            "next": 0
+          }
+        },
+        "verdict": "SPECIFICATION_MISMATCH"
+      },
+      {
+        "name": "target",
+        "cases": 1048576,
+        "gates": 238,
+        "falseAllows": 9420,
+        "falseDenials": 0,
+        "stateMismatches": 9420,
+        "firstWitness": {
+          "budget": 1,
+          "amount": 1,
+          "flags": 13,
+          "expected": {
+            "allow": false,
+            "next": 1
+          },
+          "actual": {
+            "allow": true,
+            "next": 0
+          }
+        },
+        "verdict": "SPECIFICATION_MISMATCH"
+      },
+      {
+        "name": "cap",
+        "cases": 1048576,
+        "gates": 236,
+        "falseAllows": 4110,
+        "falseDenials": 0,
+        "stateMismatches": 4110,
+        "firstWitness": {
+          "budget": 41,
+          "amount": 41,
+          "flags": 15,
+          "expected": {
+            "allow": false,
+            "next": 41
+          },
+          "actual": {
+            "allow": true,
+            "next": 0
+          }
+        },
+        "verdict": "SPECIFICATION_MISMATCH"
+      },
+      {
+        "name": "state",
+        "cases": 1048576,
+        "gates": 238,
+        "falseAllows": 0,
+        "falseDenials": 0,
+        "stateMismatches": 4720,
+        "firstWitness": {
+          "budget": 1,
+          "amount": 1,
+          "flags": 15,
+          "expected": {
+            "allow": true,
+            "next": 0
+          },
+          "actual": {
+            "allow": true,
+            "next": 1
+          }
+        },
+        "verdict": "SPECIFICATION_MISMATCH"
+      }
+    ],
+    "defectsDetected": 6,
+    "arenaPassed": 9,
+    "solidityPassed": 2,
+    "solidityRecipientFalseAllows": 9420,
+    "scope": "Synthetic local defects; not deployed vulnerabilities"
   }
 }
