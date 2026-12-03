@@ -16,11 +16,16 @@ Chain 196; vault `0xf631765a48f373b00cdb051248261a1488db2794`; processor `0x8d57
 
 The offline browser compiler emits deterministic TAP-02 bytecode with a configurable per-payment cap and all four mandatory flags. Five cap configurations passed 329,555 local cases, including all budget/amount pairs with valid flags and invalid-flag boundary samples. The unrestricted cap reproduces the deployed netlist exactly. The cap-40 compiler artifact (238 elements) has been registered on an X Layer fork and integrated with a separate configurable vault; five integration tests passed at commit 11a6c6b. The original mainnet vault remains fixed and unchanged. Custom policies are not deployed on mainnet.
 
+## Policy Release Gate
+
+[Compare policy versions](https://agentlock.gavriil.workers.dev/policy-diff.html). Three exhaustive one-step comparisons passed across 3,145,728 input/state tuples, with zero oracle or next-state mismatches (operator run at 970abbe). Increasing cap 40 to 60 introduces 4,110 newly authorized combinations; the first witness is budget 41, amount 41, flags 15. Decreasing 60 to 40 removes the same combinations. Equal policies have identical decisions and states. Scope: generated cap policies, not arbitrary imported circuits or contract-level proof. See docs/POLICY_RELEASE_GATE.md.
+
 ## Reproduce
 
 ```bash
 ./run_checks.sh
 node tests/policy-studio.mjs
+node tests/policy-diff.mjs
 node scripts/generate-policy-fixture.mjs --check
 python3 scripts/verify_mainnet.py
 python3 scripts/verify_execution.py

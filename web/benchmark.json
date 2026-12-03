@@ -113,5 +113,89 @@
         "testGas": 3097079
       }
     ]
+  },
+  "releaseGate": {
+    "source": "Operator Node test output at commit 970abbe",
+    "environment": "Local bit-parallel serialized circuit evaluation",
+    "comparisons": [
+      {
+        "schema": "agentlock.policy-diff.v1",
+        "oldCap": 40,
+        "newCap": 60,
+        "oldGates": 238,
+        "newGates": 236,
+        "cases": 1048576,
+        "newlyAllowed": 4110,
+        "newlyDenied": 0,
+        "unchanged": 1044466,
+        "oracleMismatches": 0,
+        "stateMismatches": 0,
+        "firstExpansion": {
+          "budget": 41,
+          "amount": 41,
+          "flags": 15,
+          "old": {
+            "allow": false,
+            "next": 41
+          },
+          "next": {
+            "allow": true,
+            "next": 0
+          }
+        },
+        "firstRestriction": null,
+        "firstMismatch": null,
+        "verdict": "PERMISSION_EXPANSION"
+      },
+      {
+        "schema": "agentlock.policy-diff.v1",
+        "oldCap": 60,
+        "newCap": 40,
+        "oldGates": 236,
+        "newGates": 238,
+        "cases": 1048576,
+        "newlyAllowed": 0,
+        "newlyDenied": 4110,
+        "unchanged": 1044466,
+        "oracleMismatches": 0,
+        "stateMismatches": 0,
+        "firstExpansion": null,
+        "firstRestriction": {
+          "budget": 41,
+          "amount": 41,
+          "flags": 15,
+          "old": {
+            "allow": true,
+            "next": 0
+          },
+          "next": {
+            "allow": false,
+            "next": 41
+          }
+        },
+        "firstMismatch": null,
+        "verdict": "STRICTER"
+      },
+      {
+        "schema": "agentlock.policy-diff.v1",
+        "oldCap": 40,
+        "newCap": 40,
+        "oldGates": 238,
+        "newGates": 238,
+        "cases": 1048576,
+        "newlyAllowed": 0,
+        "newlyDenied": 0,
+        "unchanged": 1048576,
+        "oracleMismatches": 0,
+        "stateMismatches": 0,
+        "firstExpansion": null,
+        "firstRestriction": null,
+        "firstMismatch": null,
+        "verdict": "EQUIVALENT"
+      }
+    ],
+    "totalComparisonCases": 3145728,
+    "oracleMismatches": 0,
+    "stateMismatches": 0
   }
 }
