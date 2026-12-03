@@ -79,5 +79,39 @@
     "executionFeeWei": "928099840000000",
     "readOnlyCases": 9,
     "readOnlyPassed": 9
+  },
+  "customPolicy": {
+    "source": "Operator Foundry output at commit 11a6c6b",
+    "environment": "Local X Layer fork; not mainnet registration",
+    "block": 77543004,
+    "cap": 40,
+    "gateCount": 238,
+    "nand": 230,
+    "latch": 8,
+    "netlistHash": "0x1a91724ae15a7b1a058075f849d07cdb824f1114f6a6862be2a14bb48d648dcc",
+    "passed": 5,
+    "failed": 0,
+    "tests": [
+      {
+        "name": "testCumulativeSequence",
+        "testGas": 4524203
+      },
+      {
+        "name": "testDirectCircuitFlagsAndBoundaries",
+        "testGas": 12042325
+      },
+      {
+        "name": "testHostCapDefense",
+        "testGas": 635383
+      },
+      {
+        "name": "testManifestMismatch",
+        "testGas": 11608
+      },
+      {
+        "name": "testPolicyDifferentiation",
+        "testGas": 3097079
+      }
+    ]
   }
 }

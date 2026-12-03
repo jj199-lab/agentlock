@@ -14,21 +14,23 @@ Chain 196; vault `0xf631765a48f373b00cdb051248261a1488db2794`; processor `0x8d57
 
 ## Policy engineering
 
-The offline browser compiler emits deterministic TAP-02 bytecode with a configurable per-payment cap and all four mandatory flags. Five cap configurations passed 329,555 local cases, including all budget/amount pairs with valid flags and invalid-flag boundary samples. The unrestricted cap reproduces the deployed netlist exactly. Custom circuits are not registered or integrated with the fixed mainnet vault.
+The offline browser compiler emits deterministic TAP-02 bytecode with a configurable per-payment cap and all four mandatory flags. Five cap configurations passed 329,555 local cases, including all budget/amount pairs with valid flags and invalid-flag boundary samples. The unrestricted cap reproduces the deployed netlist exactly. The cap-40 compiler artifact (238 elements) has been registered on an X Layer fork and integrated with a separate configurable vault; five integration tests passed at commit 11a6c6b. The original mainnet vault remains fixed and unchanged. Custom policies are not deployed on mainnet.
 
 ## Reproduce
 
 ```bash
 ./run_checks.sh
 node tests/policy-studio.mjs
+node scripts/generate-policy-fixture.mjs --check
 python3 scripts/verify_mainnet.py
 python3 scripts/verify_execution.py
 forge test --match-contract PolicyGasBenchmarkTest --fork-url https://rpc.xlayer.tech --fork-block-number 77543004 --threads 1 --compute-units-per-second 50 --rpc-timeout 120 -vv
+forge test --match-contract CustomPolicyForkTest --fork-url https://rpc.xlayer.tech --fork-block-number 77543004 --threads 1 --compute-units-per-second 50 --rpc-timeout 120 -vv
 node scripts/build-static.mjs
 ```
 
-RPC and fork checks are read-only; no signing. See docs/PROTOCOL.md, docs/POLICY_STUDIO.md and docs/GAS_BENCHMARK.md.
+RPC and fork checks are read-only; no signing. See docs/PROTOCOL.md, docs/POLICY_STUDIO.md and docs/GAS_BENCHMARK.md and docs/CONFIGURABLE_VAULT.md.
 
 ## Tradeoffs and trust
 
-Matched fork comparison: nine scenarios passed for both implementations; authorized payment call-region gas 613,367 vs 80,021 Solidity-only (7.67x). TapeOut does not reduce gas for this policy. The proposed value is reproducible, inspectable policy artifacts. The host duplicates spending invariants for defense in depth; processor upgrades or integrity failures can cause denial of service. No cryptographic proof, formal audit, or production security guarantee. Foundry emits ten existing production-contract lint warnings. The agent payment was manually signed; autonomous orchestration is not implemented.
+Matched fork comparison: nine scenarios passed for both implementations; authorized payment call-region gas 613,367 vs 80,021 Solidity-only (7.67x). TapeOut does not reduce gas for this policy. The proposed value is reproducible, inspectable policy artifacts. The host duplicates spending invariants for defense in depth; processor upgrades or integrity failures can cause denial of service. No cryptographic proof, formal audit, or production security guarantee. Foundry emitted 19 lint warnings across the original vault, configurable vault and payment adapter in the v0.6 build. The agent payment was manually signed; autonomous orchestration is not implemented.
