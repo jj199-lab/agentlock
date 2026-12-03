@@ -24,6 +24,10 @@ The offline browser compiler emits deterministic TAP-02 bytecode with a configur
 
 [Explore cumulative exposure](https://agentlock.gavriil.workers.dev/attack-lab.html). Breadth-first search over actual compiled budget transitions derives shortest authorized spending sequences and exposure by transaction horizon. Eleven scenarios and four invalid-input checks passed at b87a1f0 (315,136 transition evaluations, including repeated configurations). This is local analysis of generated policies with valid flags, not a live attack or arbitrary contract analysis. See docs/ATTACK_LAB.md.
 
+## Adversarial Arena and regression verification (validation pending)
+
+Local compiled-circuit replay, restricted-ABI JSON artifact verification and seven controlled regression fixtures. See [Arena](https://agentlock.gavriil.workers.dev/arena.html), [Regression Lab](https://agentlock.gavriil.workers.dev/regression.html) and [Threat model](https://agentlock.gavriil.workers.dev/threat-model.html). Synthetic Solidity predicate tests illustrate the same missing-recipient defect; not arbitrary Solidity analysis. Existing mainnet contracts unchanged.
+
 ## Reproduce
 
 ```bash
@@ -32,6 +36,8 @@ node tests/policy-studio.mjs
 node tests/policy-diff.mjs
 node tests/policy-release-cli.mjs
 node tests/attack-lab.mjs
+node tests/regression.mjs
+forge test --match-contract PolicyRegressionTest
 node scripts/generate-policy-fixture.mjs --check
 python3 scripts/verify_mainnet.py
 python3 scripts/verify_execution.py

@@ -2,7 +2,7 @@ import {compile,decode,evaluate} from './policy-compiler.mjs';
 // 32 independent cases per machine word. Bit k represents amount base+k.
 // Evaluate the serialized circuit, including all next-state latch outputs.
 const patterns=Array.from({length:5},(_,i)=>{let v=0;for(let k=0;k<32;k++)if((k>>i)&1)v|=1<<k;return v>>>0});
-function batch(records,budget,base,flags){
+export function batch(records,budget,base,flags){
  const s=new Uint32Array(14+records.length),l=[];
  s[1]=0xffffffff;
  for(let i=0;i<8;i++)s[2+i]=i<5?patterns[i]:((base>>i)&1)?0xffffffff:0;
@@ -10,7 +10,7 @@ function batch(records,budget,base,flags){
  for(let i=0;i<records.length;i++){const [op,a,b]=records[i];if(op===0)s[14+i]=~(s[a]&s[b]);else{s[14+i]=((budget>>l.length)&1)?0xffffffff:0;l.push(a);}}
  return {allow:s[s.length-1],next:l.map(a=>s[a])};
 }
-function unpack(x,k){return {allow:!!((x.allow>>>k)&1),next:x.next.reduce((v,w,i)=>v|(((w>>>k)&1)<<i),0)}}
+export function unpack(x,k){return {allow:!!((x.allow>>>k)&1),next:x.next.reduce((v,w,i)=>v|(((w>>>k)&1)<<i),0)}}
 export function comparePolicies(oldCap,newCap){
  const a=compile(oldCap),b=compile(newCap),ar=decode(a),br=decode(b);
  const report={schema:'agentlock.policy-diff.v1',oldCap,newCap,oldGates:a.gateCount,newGates:b.gateCount,cases:0,newlyAllowed:0,newlyDenied:0,unchanged:0,oracleMismatches:0,stateMismatches:0,firstExpansion:null,firstRestriction:null,firstMismatch:null};

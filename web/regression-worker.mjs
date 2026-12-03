@@ -1,0 +1,1 @@
+import {fixture,inspectArtifact} from './regression.mjs';self.onmessage=e=>{try{const {kind,artifact,cap}=e.data;self.postMessage(inspectArtifact(artifact??fixture(kind),cap));}catch(err){self.postMessage({error:String(err.message||err)});}};
