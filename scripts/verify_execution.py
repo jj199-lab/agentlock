@@ -17,8 +17,26 @@ def local(*args):
     return subprocess.check_output(["cast", *args], text=True).strip()
 
 def rpc(*args):
-    time.sleep(.45)
-    return subprocess.run(["cast", *args, "--rpc-url", RPC], text=True, capture_output=True, timeout=120)
+    # All callers use read-only RPC operations. Never retry a decoded revert.
+    transient = re.compile(
+        r"connection closed|connection reset|connection refused|operation was canceled|"
+        r"timed? ?out|timeout|temporary failure|failed to lookup|dns error|"
+        r"too many requests|rate.limit|\b429\b|\b502\b|\b503\b|\b504\b|"
+        r"HTTP client error|failed to retrieve chain ID from fork endpoint",
+        re.I,
+    )
+    for attempt in range(5):
+        time.sleep(.8 if attempt == 0 else min(2 ** attempt, 16))
+        try:
+            p = subprocess.run(["cast", *args, "--rpc-url", RPC],
+                               text=True, capture_output=True, timeout=120)
+        except subprocess.TimeoutExpired:
+            p = subprocess.CompletedProcess(["cast", *args], 124, "", "RPC subprocess timeout")
+        if p.returncode == 0 or "revert" in p.stderr.lower():
+            return p
+        if not transient.search(p.stderr) or attempt == 4:
+            return p
+        print(f"RPC retry {attempt+1}/4: {args[0]} (transient transport error)", flush=True)
 
 def read(*args):
     p = rpc(*args)
