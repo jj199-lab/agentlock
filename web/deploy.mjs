@@ -1,0 +1,104 @@
+import {addr,word,decodeAddress} from './codec.mjs';
+const $=id=>document.getElementById(id);
+const O='0x1c78d228f991310939e8a6d7bb1f3d608a2c31ca', A='0xad68b2bf371ac27488f358d4e2707f195e46584b', B='0x60e62efa9405d6873c5deabd4e6cc91c25363952', F='0x1f09daefa827f02cbb40967cc91b259763760761', CB='0xf70d1ed4f62cf3780157b0b421b7e2f45bd0991c', CI='0x977f217887e085d298cb3819cdad5a0ee35f29b2', TB='0x41cb2bfd1ccca8f505eedad0181eef44f1b9ce65', HASH='5633c7db8b707da4b95bd88b2759eabec58873ea41c579ca1ccac442cc48c9a5';
+const SLOT='0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50', ISLOT='0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc';
+const names=['Approve factory','Create CPU','Approve materials','Mint NAND','Mint LATCH','Register circuit','Deploy payment','Deploy vault','Authorize recipient','Fund vault'];
+const key='agentlock-deploy-196-v1-'+O;
+let journal, manifest, ready=false, busy=false, prepared=null;
+try{journal=JSON.parse(localStorage.getItem(key)||'null')||{receipts:[],pending:null};}catch{throw Error('Cannot read deployment journal; stop.');}
+const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
+const rpc=(method,params=[])=>window.ethereum.request({method,params});
+const norm=x=>String(x||'').toLowerCase();
+const eq=(a,b)=>norm(a)===norm(b);
+const hex=n=>'0x'+BigInt(n).toString(16);
+const call=(to,data)=>rpc('eth_call',[{from:O,to,data},'latest']);
+const num=async(to,data)=>BigInt(await call(to,data));
+const approval=(spender,n)=>'0x095ea7b3'+addr(spender)+word(n);
+const balance=()=>num(B,'0x70a08231'+addr(O));
+const allowance=s=>num(B,'0xdd62ed3e'+addr(O)+addr(s));
+const materials=(t,id)=>num(t,'0x00fdd58e'+addr(O)+word(id));
+const sig=async s=>(await rpc('web3_sha3',['0x'+Array.from(new TextEncoder().encode(s),x=>x.toString(16).padStart(2,'0')).join('')])).slice(0,10);
+const getter=async(to,s)=>call(to,await sig(s));
+const beacon=async a=>decodeAddress(await rpc('eth_getStorageAt',[a,SLOT,'latest']));
+const save=()=>{localStorage.setItem(key,JSON.stringify(journal));render()};
+function render(){
+ $('evidence').textContent=JSON.stringify(journal,null,2);
+ $('next').disabled=!ready||busy||!!journal.pending||!!journal.blocked||journal.receipts.length>=10;
+ $('send').disabled=!prepared||busy||!!journal.pending||!!journal.blocked;
+ $('check').disabled=!ready||busy||!journal.pending||!!journal.blocked;
+}
+function status(s){$('status').textContent=s;render()}
+async function context(){assert(window.ethereum,'MetaMask required');assert(BigInt(await rpc('eth_chainId'))===196n,'Select X Layer (196)');const a=await rpc('eth_accounts');assert(eq(a[0],O),'Select designated owner wallet');}
+async function protocol(){
+ await context();
+ assert(eq(decodeAddress(await rpc('eth_getStorageAt',[F,ISLOT,'latest'])),'0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a'),'Factory changed');
+ assert(eq(decodeAddress(await getter(CB,'implementation()')),CI),'Circuit implementation changed');
+ assert(eq(decodeAddress(await getter(TB,'implementation()')),'0x44ebf3345bcf9aB329e7a28E53fd8EcfAd1a5EFE'),'Material implementation changed');
+ assert(BigInt(await getter(F,'deployFee()'))===10000000n&&BigInt(await getter(F,'protocolFee()'))===1000000n,'Factory fee changed');
+}
+function load(raw){
+ const t=raw.transactions;assert(Array.isArray(t)&&t.length===10,'Expected 10 rehearsal transactions');
+ const funcs=['approve(address,uint256)','createCPU(string,string,string,uint256,uint256)','approve(address,uint256)','mint(uint256,uint256)','mint(uint256,uint256)','tapeout(bytes,uint32,uint32)',null,null,'setRecipient(address,bool)',null];
+ const selectors=['0x095ea7b3','0x47f9b5fd','0x095ea7b3','0x1b2ef1ca','0x1b2ef1ca','0x7bd3ac1d','0x60808060','0x6101c080','0xb33480ca','0x'];
+ const lengths=[138,778,138,138,138,3210,968,10958,138,2];
+ const v=t.map((x,i)=>{const z=x.transaction,d=norm(z.input??z.data??'0x');assert(eq(z.from,O)&&/^0x(?:[0-9a-f]{2})*$/.test(d)&&d.startsWith(selectors[i])&&d.length===lengths[i]&&(x.function??null)===funcs[i],'Manifest mismatch at '+(i+1));assert(BigInt(z.value??0)===(i===5?1300000000000000n:i===9?100000000000000n:0n),'Unexpected value');assert(x.transactionType===(i===6||i===7?'CREATE':'CALL'),'Unexpected transaction type');return {data:d,to:z.to,value:hex(z.value??0)}});
+ assert(eq(v[0].to,B)&&v[0].data===approval(F,10000000)&&eq(v[1].to,F),'Factory approval mismatch');
+ assert(v[3].data==='0x1b2ef1ca'+word(0)+word(205)&&v[4].data==='0x1b2ef1ca'+word(1)+word(8),'Mint mismatch');
+ assert(v[8].data==='0xb33480ca'+addr(O)+word(1),'Recipient mismatch');
+ assert(v[5].data.slice(10,202)===word(96)+word(12)+word(1),'Tapeout ABI mismatch');
+ const n=Number(BigInt('0x'+v[5].data.slice(202,266)));assert(n===1491,'Netlist length mismatch');
+ const suffix=v[7].data.slice(-512);assert(suffix===addr(v[5].to)+word(1)+HASH+addr(CB)+addr(CI)+addr(A)+addr(t[6].contractAddress)+word(100),'Vault arguments mismatch');
+ return v;
+}
+async function verifyCircuit(){
+ const p=journal.processor;assert(p&&eq(await beacon(p),CB),'Processor beacon mismatch');
+ const info=await call(p,(await sig('circuitInfo(uint256)'))+word(journal.id));
+ assert(info==='0x'+word(12)+word(1)+word(8)+word(213),'Circuit metadata mismatch');
+ const r=await call(p,(await sig('netlist(uint256)'))+word(journal.id));
+ const n=Number(BigInt('0x'+r.slice(66,130)));assert(n===1491,'Netlist length mismatch');
+ assert(eq(await rpc('web3_sha3',['0x'+r.slice(130,130+n*2)]),'0x'+HASH),'Netlist hash mismatch');
+}
+async function build(){
+ await protocol();const i=journal.receipts.length,t=journal.transistor,p=journal.processor,v=journal.vault;
+ const tx={from:O,value:manifest[i].value,data:manifest[i].data};
+ if(i===0){assert(await allowance(F)===0n&&await balance()>=12000000n,'Initial BEM or allowance mismatch');tx.to=B;}
+ if(i===1){assert(await allowance(F)===10000000n,'Factory allowance mismatch');tx.to=F;}
+ if(i>=2&&i<=5){assert(t&&p&&eq(await beacon(t),TB)&&eq(await beacon(p),CB),'CPU identity mismatch');assert(BigInt(await getter(t,'mintPrice()'))===0n&&BigInt(await getter(t,'protocolFee()'))===1000000n,'Mint fee changed');}
+ if(i===2){assert(await allowance(F)===0n&&await allowance(t)===0n&&await balance()>=2000000n,'Material allowance or balance mismatch');tx.to=B;tx.data=approval(t,2000000);}
+ if(i===3||i===4){assert(await allowance(t)===(i===3?2000000n:1000000n),'Mint allowance mismatch');tx.to=t;}
+ if(i===5){assert(await materials(t,0)===205n&&await materials(t,1)===8n&&await allowance(t)===0n,'Material balances mismatch');assert(BigInt(await getter(p,'TAPEOUT_FEE()'))===1300000000000000n,'Tapeout fee changed');tx.to=p;}
+ if(i>=6)await verifyCircuit();
+ if(i===8||i===9){assert(v&&eq(decodeAddress(await getter(v,'owner()')),O)&&eq(decodeAddress(await getter(v,'agent()')),A),'Vault owner or agent mismatch');tx.to=v;}
+ if(i===8){assert(eq(decodeAddress(await getter(v,'processor()')),p)&&eq(decodeAddress(await getter(v,'target()')),journal.target)&&BigInt(await getter(v,'circuitId()'))===BigInt(journal.id),'Vault binding mismatch');}
+ if(i===7)tx.data=manifest[7].data.slice(0,-512)+addr(p)+word(journal.id)+HASH+addr(CB)+addr(CI)+addr(A)+addr(journal.target)+word(100);
+ if(i===9){assert(BigInt(await call(v,(await sig('approvedRecipient(address)'))+addr(O)))===1n&&BigInt(await rpc('eth_getBalance',[v,'latest']))===0n,'Recipient or initial vault balance mismatch');}
+ const gas=BigInt(await rpc('eth_estimateGas',[tx]));const price=BigInt(await rpc('eth_gasPrice'));assert(gas*price*2n<=1000000000000000n,'Gas estimate exceeds 0.001 OKB safety ceiling');assert(BigInt(await rpc('eth_getBalance',[O,'latest']))>=gas*price*2n+BigInt(tx.value),'Insufficient native funds');return {tx,gas:gas.toString(),price:price.toString(),step:i};
+}
+async function receipt(){
+ await context();const pending=journal.pending,r=await rpc('eth_getTransactionReceipt',[pending.hash]);if(!r){status('Pending. Check receipt again; do not resend.');return}
+ assert(eq(r.from,O),'Receipt owner mismatch');
+ if(BigInt(r.status)!==1n){journal.blocked='Transaction reverted; manual review required';save();throw Error(journal.blocked)}
+ const i=pending.step;
+ if(i===1){
+ const topic=await rpc('web3_sha3',['0x'+Array.from(new TextEncoder().encode('BeaconUpgraded(address)'),x=>x.toString(16).padStart(2,'0')).join('')]);
+ const find=b=>r.logs.filter(l=>eq(l.topics[0],topic)&&eq(l.topics[1],'0x'+addr(b)));
+ const tt=find(TB),pp=find(CB);assert(tt.length===1&&pp.length===1,'Ambiguous CPU receipt');
+ journal.transistor=norm(tt[0].address);journal.processor=norm(pp[0].address);
+ assert(eq(await beacon(journal.transistor),TB)&&eq(await beacon(journal.processor),CB),'Receipt beacon mismatch');
+ assert(BigInt(await call(F,(await sig('isCPU(address)'))+addr(journal.processor)))===1n,'Unregistered processor');
+ }
+ if(i===5){
+ const transfers=r.logs.filter(l=>eq(l.address,journal.processor)&&eq(l.topics[0],'0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef')&&l.topics.length===4&&eq(l.topics[1],'0x'+word(0))&&eq(l.topics[2],'0x'+addr(O)));
+ assert(transfers.length===1,'Ambiguous circuit mint receipt');journal.id=BigInt(transfers[0].topics[3]).toString();await verifyCircuit();
+ }
+ if(i===6||i===7){assert(/^0x[0-9a-f]{40}$/i.test(r.contractAddress??'')&&(await rpc('eth_getCode',[r.contractAddress,'latest']))!=='0x','Missing deployed bytecode');journal[i===6?'target':'vault']=norm(r.contractAddress);}
+ if(i===9){assert(BigInt(await rpc('eth_getBalance',[journal.vault,'latest']))===100000000000000n&&BigInt(await getter(journal.vault,'remaining()'))===100n&&BigInt(await getter(journal.vault,'nextNonce()'))===0n&&BigInt(await getter(journal.vault,'active()'))===1n,'Final vault state mismatch');await verifyCircuit();}
+ journal.receipts.push({step:i+1,hash:pending.hash,block:r.blockNumber,gasUsed:r.gasUsed});journal.pending=null;save();status(i===9?'Deployment verified. Copy journal and vault address.':'Confirmed '+names[i]+'. Prepare next transaction.');
+}
+async function action(fn){if(busy)return;busy=true;render();try{await fn()}catch(e){status('STOP: '+e.message)}finally{busy=false;render()}}
+$('manifest').onchange=()=>action(async()=>{prepared=null;manifest=null;const file=$('manifest').files[0];assert(file,'Choose manifest');const m=load(JSON.parse(await file.text()));const n=1491;assert(eq(await rpc('web3_sha3',['0x'+m[5].data.slice(266,266+n*2)]),'0x'+HASH),'Manifest netlist mismatch');manifest=m;status('Manifest accepted. Use only trusted local compiled bytecode.');});
+$('connect').onclick=()=>action(async()=>{await rpc('eth_requestAccounts');await context();ready=true;status('Owner connected.');});
+$('next').onclick=()=>action(async()=>{prepared=null;assert(manifest,'Load rehearsal manifest first');prepared=await build();$('preview').textContent=JSON.stringify({operation:names[prepared.step],...prepared},null,2);status('Inspect transaction. No signature requested yet.');});
+$('send').onclick=()=>action(async()=>{const old=prepared;prepared=null;assert(old,'Prepare transaction first');const fresh=await build();assert(JSON.stringify(fresh.tx)===JSON.stringify(old.tx)&&fresh.step===old.step,'Transaction changed; prepare again');assert(BigInt(fresh.gas)*BigInt(fresh.price)<=2n*BigInt(old.gas)*BigInt(old.price),'Gas cost changed; prepare again');journal.pending={step:fresh.step,hash:null};save();try{journal.pending.hash=await rpc('eth_sendTransaction',[fresh.tx]);save()}catch(e){if(e.code===4001){journal.pending=null;save()}else{journal.blocked='Unknown submission status; check wallet activity before continuing';save()}throw e}await receipt();});
+$('check').onclick=()=>action(async()=>{assert(journal.pending?.hash,'Missing hash; check wallet activity manually');await receipt()});
+window.ethereum?.on?.('accountsChanged',()=>{ready=false;prepared=null;status('Account changed; reconnect owner.')});window.ethereum?.on?.('chainChanged',()=>{ready=false;prepared=null;status('Network changed; reconnect owner.')});render();
