@@ -1,0 +1,8 @@
+import {compile,decode,evaluate,verify} from './policy-compiler.mjs';
+const $=id=>document.getElementById(id);let p,r;
+function status(s){$('status').textContent=s}
+function action(f){try{f()}catch(e){status('ERROR: '+e.message)}}
+function number(id){const s=$(id).value;if(s.trim()==='')throw Error('Missing '+id);return Number(s)}
+function run(){if(!p||number('cap')!==p.cap)throw Error('Compile changed policy first');const flags=[0,1,2,3].reduce((f,i)=>f|($('f'+i).checked?1<<i:0),0);const x=evaluate(r,number('budget'),number('amount'),flags);$('result').textContent=(x.allow?'ALLOW':'DENY')+' / next budget '+x.next+' / flags '+flags.toString(2).padStart(4,'0');$('gates').textContent=r.map(([op,a,b],i)=>(14+i)+' | '+(op===0?'NAND '+a+', '+b:'LATCH '+a)+' | signal '+x.signals[14+i]).join('\n');}
+function build(){p=compile(number('cap'));r=decode(p);const {netlist,...meta}=p;$('meta').textContent=JSON.stringify(meta,null,2);$('netlist').textContent=netlist;status('Compiled locally. Not registered on-chain.');run();}
+$('compile').onclick=()=>action(build);$('run').onclick=()=>action(run);$('verify').onclick=()=>action(()=>{if(number('cap')!==p.cap)throw Error('Compile changed policy first');status('Checking arithmetic domain and flag boundaries…');setTimeout(()=>action(()=>status('PASS '+verify(p)+' local cases (all budget/amount pairs with valid flags; invalid flag boundaries).')),0)});$('download').onclick=()=>action(()=>{if(number('cap')!==p.cap)throw Error('Compile changed policy first');const url=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='agentlock-cap-'+p.cap+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});action(build);

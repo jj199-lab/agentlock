@@ -1,0 +1,7 @@
+# Policy Studio
+
+The compiler generates TAP-02 NAND/LATCH bytes with 8-bit cumulative state, four mandatory host flags, and a configurable 1–255 unit maximum per payment. Cap 255 must reproduce the original deployed netlist byte-for-byte. Lower caps add a constant unsigned comparison; no flags can be disabled. The decoder evaluates the actual serialized records, not just the high-level policy. Run `node tests/policy-studio.mjs` for baseline equality and five cap configurations (65,536 valid-flag amount/budget pairs plus 375 invalid-flag boundary combinations each). These are local tests, not on-chain registration or full-domain exhaustive flag verification.
+
+The deployed vault pins its original hash and gate count. Custom circuits require a separately reviewed compatible host and fresh registration; this tool does not deploy them. The existing Solidity safety checks intentionally duplicate the core spending constraints. The value proposition is deterministic inspectable circuit artifacts and a portable policy representation, not lower gas or stronger cryptographic guarantees.
+
+Mainnet validation reported by operator: 10 deployment receipts, 3,133,237 gas, 0.00476252024 OKB execution fees; mined payment at block 77543004, 610,592 gas, 0.00092809984 OKB fee, budget 100→60 and nonce 0→1. Nine pinned-block read-only cases passed at commit 384041a. Reproduce with scripts/verify_mainnet.py and scripts/verify_execution.py. Not an audit.
