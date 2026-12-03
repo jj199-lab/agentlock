@@ -1,0 +1,1 @@
+import {comparePolicies} from './policy-diff.mjs';self.onmessage=e=>{try{self.postMessage(comparePolicies(...e.data))}catch(err){self.postMessage({error:String(err.message||err)})}};
