@@ -209,5 +209,140 @@
       ],
       "mismatchExitTested": false
     }
+  },
+  "attackLab": {
+    "source": "Operator Node run at b87a1f0",
+    "passed": 11,
+    "invalidInputsRejected": 4,
+    "transitionEvaluations": 315136,
+    "scenarios": [
+      {
+        "budget": 100,
+        "cap": 40,
+        "horizon": 1,
+        "target": 100,
+        "exposure": 40,
+        "states": 101,
+        "transitions": 25856,
+        "minimumTransactionsToTarget": 3
+      },
+      {
+        "budget": 100,
+        "cap": 40,
+        "horizon": 2,
+        "target": 100,
+        "exposure": 80,
+        "states": 101,
+        "transitions": 25856,
+        "minimumTransactionsToTarget": 3
+      },
+      {
+        "budget": 100,
+        "cap": 40,
+        "horizon": 3,
+        "target": 100,
+        "exposure": 100,
+        "states": 101,
+        "transitions": 25856,
+        "minimumTransactionsToTarget": 3
+      },
+      {
+        "budget": 100,
+        "cap": 60,
+        "horizon": 2,
+        "target": 100,
+        "exposure": 100,
+        "states": 101,
+        "transitions": 25856,
+        "minimumTransactionsToTarget": 2
+      },
+      {
+        "budget": 255,
+        "cap": 1,
+        "horizon": 255,
+        "target": 255,
+        "exposure": 255,
+        "states": 256,
+        "transitions": 65536,
+        "minimumTransactionsToTarget": 255
+      },
+      {
+        "budget": 255,
+        "cap": 255,
+        "horizon": 1,
+        "target": 255,
+        "exposure": 255,
+        "states": 256,
+        "transitions": 65536,
+        "minimumTransactionsToTarget": 1
+      },
+      {
+        "budget": 0,
+        "cap": 40,
+        "horizon": 0,
+        "target": 0,
+        "exposure": 0,
+        "states": 1,
+        "transitions": 256,
+        "minimumTransactionsToTarget": 0
+      },
+      {
+        "budget": 100,
+        "cap": 40,
+        "horizon": 0,
+        "target": 1,
+        "exposure": 0,
+        "states": 101,
+        "transitions": 25856,
+        "minimumTransactionsToTarget": 1
+      },
+      {
+        "budget": 10,
+        "cap": 40,
+        "horizon": 2,
+        "target": 11,
+        "exposure": 10,
+        "states": 11,
+        "transitions": 2816,
+        "minimumTransactionsToTarget": null
+      },
+      {
+        "budget": 100,
+        "cap": 40,
+        "horizon": 2,
+        "target": 41,
+        "exposure": 80,
+        "states": 101,
+        "transitions": 25856,
+        "minimumTransactionsToTarget": 2
+      },
+      {
+        "budget": 100,
+        "cap": 40,
+        "horizon": 3,
+        "target": 0,
+        "exposure": 100,
+        "states": 101,
+        "transitions": 25856,
+        "minimumTransactionsToTarget": 0
+      }
+    ],
+    "exampleWitness": [
+      {
+        "before": 100,
+        "amount": 20,
+        "after": 80
+      },
+      {
+        "before": 80,
+        "amount": 40,
+        "after": 40
+      },
+      {
+        "before": 40,
+        "amount": 40,
+        "after": 0
+      }
+    ]
   }
 }
