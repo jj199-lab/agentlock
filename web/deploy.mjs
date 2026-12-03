@@ -8,7 +8,23 @@ const key='agentlock-deploy-196-v1-'+O;
 let journal, manifest, ready=false, busy=false, prepared=null;
 try{journal=JSON.parse(localStorage.getItem(key)||'null')||{receipts:[],pending:null};}catch{throw Error('Cannot read deployment journal; stop.');}
 const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
-const rpc=(method,params=[])=>window.ethereum.request({method,params});
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const READ=new Set(['eth_chainId','eth_accounts','eth_call','eth_getStorageAt','eth_getBalance','eth_estimateGas','eth_gasPrice','eth_getTransactionReceipt','eth_getCode']);
+let lastRPC=0;
+async function rpc(method,params=[]){
+ assert(window.ethereum,'MetaMask provider unavailable');
+ const read=READ.has(method);
+ for(let attempt=0;;attempt++){
+   try{
+     if(read){await delay(Math.max(0,400-(Date.now()-lastRPC)));lastRPC=Date.now();}
+     return await window.ethereum.request({method,params});
+   }catch(e){
+     const msg=e?.message??String(e);
+     if(read&&attempt<2&&/429|rate.limit|HTTP client error|timeout|temporar|network error|503|502/i.test(msg)){await delay(1500*(attempt+1));continue;}
+     const err=Error(method+': '+msg);err.code=e?.code;throw err;
+   }
+ }
+}
 const norm=x=>String(x||'').toLowerCase();
 const eq=(a,b)=>norm(a)===norm(b);
 const hex=n=>'0x'+BigInt(n).toString(16);
@@ -18,7 +34,8 @@ const approval=(spender,n)=>'0x095ea7b3'+addr(spender)+word(n);
 const balance=()=>num(B,'0x70a08231'+addr(O));
 const allowance=s=>num(B,'0xdd62ed3e'+addr(O)+addr(s));
 const materials=(t,id)=>num(t,'0x00fdd58e'+addr(O)+word(id));
-const sig=async s=>(await rpc('web3_sha3',['0x'+Array.from(new TextEncoder().encode(s),x=>x.toString(16).padStart(2,'0')).join('')])).slice(0,10);
+const SIGS=Object.freeze({"implementation()":"0x5c60da1b","deployFee()":"0xeb2a5d2c","protocolFee()":"0xb0e21e8a","mintPrice()":"0x6817c76c","TAPEOUT_FEE()":"0xadfb2b69","circuitInfo(uint256)":"0x084d60f1","netlist(uint256)":"0x3fc4be56","owner()":"0x8da5cb5b","agent()":"0xf5ff5c76","processor()":"0xce1b1d43","target()":"0xd4b83992","circuitId()":"0x030c9d5c","approvedRecipient(address)":"0x2b9f39f6","isCPU(address)":"0x5f5a364f","remaining()":"0x55234ec0","nextNonce()":"0xd69c3d30","active()":"0x02fb0c5e"});
+const sig=async s=>{assert(SIGS[s],'Unknown ABI signature: '+s);return SIGS[s];};
 const getter=async(to,s)=>call(to,await sig(s));
 const beacon=async a=>decodeAddress(await rpc('eth_getStorageAt',[a,SLOT,'latest']));
 const save=()=>{localStorage.setItem(key,JSON.stringify(journal));render()};
@@ -81,7 +98,7 @@ async function receipt(){
  if(BigInt(r.status)!==1n){journal.blocked='Transaction reverted; manual review required';save();throw Error(journal.blocked)}
  const i=pending.step;
  if(i===1){
- const topic=await rpc('web3_sha3',['0x'+Array.from(new TextEncoder().encode('BeaconUpgraded(address)'),x=>x.toString(16).padStart(2,'0')).join('')]);
+ const topic='0x1cf3b03a6cf19fa2baba4df148e9dcabedea7f8a5c07840e207e5c089be95d3e';
  const find=b=>r.logs.filter(l=>eq(l.topics[0],topic)&&eq(l.topics[1],'0x'+addr(b)));
  const tt=find(TB),pp=find(CB);assert(tt.length===1&&pp.length===1,'Ambiguous CPU receipt');
  journal.transistor=norm(tt[0].address);journal.processor=norm(pp[0].address);
