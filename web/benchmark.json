@@ -196,6 +196,18 @@
     ],
     "totalComparisonCases": 3145728,
     "oracleMismatches": 0,
-    "stateMismatches": 0
+    "stateMismatches": 0,
+    "cli": {
+      "source": "Operator Node run at 1c6d382",
+      "passed": 5,
+      "exitCodes": [
+        3,
+        0,
+        0,
+        0,
+        64
+      ],
+      "mismatchExitTested": false
+    }
   }
 }

@@ -1,0 +1,1 @@
+import {analyzeExposure} from './attack-lab.mjs';self.onmessage=e=>{try{self.postMessage(analyzeExposure(e.data))}catch(err){self.postMessage({error:String(err.message||err)})}};

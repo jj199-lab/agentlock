@@ -20,12 +20,18 @@ The offline browser compiler emits deterministic TAP-02 bytecode with a configur
 
 [Compare policy versions](https://agentlock.gavriil.workers.dev/policy-diff.html). Three exhaustive one-step comparisons passed across 3,145,728 input/state tuples, with zero oracle or next-state mismatches (operator run at 970abbe). Increasing cap 40 to 60 introduces 4,110 newly authorized combinations; the first witness is budget 41, amount 41, flags 15. Decreasing 60 to 40 removes the same combinations. Equal policies have identical decisions and states. Scope: generated cap policies, not arbitrary imported circuits or contract-level proof. See docs/POLICY_RELEASE_GATE.md.
 
+## Attack Lab (validation pending)
+
+[Explore cumulative exposure](https://agentlock.gavriil.workers.dev/attack-lab.html). Breadth-first search over actual compiled budget transitions derives shortest authorized spending sequences and exposure by transaction horizon. This is local analysis of generated policies with valid flags, not a live attack or arbitrary contract analysis. See docs/ATTACK_LAB.md.
+
 ## Reproduce
 
 ```bash
 ./run_checks.sh
 node tests/policy-studio.mjs
 node tests/policy-diff.mjs
+node tests/policy-release-cli.mjs
+node tests/attack-lab.mjs
 node scripts/generate-policy-fixture.mjs --check
 python3 scripts/verify_mainnet.py
 python3 scripts/verify_execution.py

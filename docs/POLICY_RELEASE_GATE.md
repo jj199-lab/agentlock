@@ -12,4 +12,4 @@ Operator Node run at commit 970abbe: all three comparisons passed (3,145,728 com
 
 ## CI-compatible release command
 
-`node scripts/policy-release.mjs 40 60` prints a JSON report and exits 3 on a permission expansion. Exit 2 indicates oracle/state mismatch, 64 invalid input, 0 accepted comparison. `--allow-expansion` explicitly permits an intentional expansion; it never overrides a mismatch. Run `node tests/policy-release-cli.mjs` to test the exit-code contract. CLI validation pending; no hosted CI workflow is configured here.
+`node scripts/policy-release.mjs 40 60` prints a JSON report and exits 3 on a permission expansion. Exit 2 indicates oracle/state mismatch, 64 invalid input, 0 accepted comparison. `--allow-expansion` explicitly permits an intentional expansion; it never overrides a mismatch. Run `node tests/policy-release-cli.mjs` to test the exit-code contract. Operator run at commit 1c6d382: five CLI acceptance tests passed (exit codes 3, 0, 0, 0, 64). Mismatch exit 2 is not exercised by those tests. No hosted CI workflow is configured here.

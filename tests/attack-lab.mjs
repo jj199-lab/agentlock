@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';
+import {analyzeExposure} from '../web/attack-lab.mjs';
+for(const [budget,cap,limit,target] of [[100,40,1,100],[100,40,2,100],[100,40,3,100],[100,60,2,100],[255,1,255,255],[255,255,1,255],[0,40,0,0],[100,40,0,1],[10,40,2,11],[100,40,2,41],[100,40,3,0]]){
+ const r=analyzeExposure({budget,cap,limit,target});assert.equal(r.maxExposure,Math.min(budget,cap*limit));assert.equal(r.minimumTransactionsToExhaust,Math.ceil(budget/cap));assert.equal(r.minimumTransactionsToTarget,target<=budget?Math.ceil(target/cap):null);assert.equal(r.targetReachableWithinLimit,target<=Math.min(budget,cap*limit));assert.equal(r.reachableStates,budget+1);assert.equal(r.checkedTransitions,256*(budget+1));assert.equal(r.exposureWitness.reduce((s,e)=>s+e.amount,0),r.maxExposure);assert.ok(r.exposureWitness.length<=limit);for(const f of r.frontier)assert.equal(f.exposure,Math.min(budget,cap*f.transactions));console.log('PASS',JSON.stringify({budget,cap,limit,target,exposure:r.maxExposure,states:r.reachableStates,transitions:r.checkedTransitions,minimum:r.minimumTransactionsToTarget,witness:r.exposureWitness.length<=4?r.exposureWitness:undefined}));
+}
+for(const args of [{budget:-1,cap:40,limit:3},{budget:100,cap:0,limit:3},{budget:100,cap:40,limit:256},{budget:100,cap:40,limit:3,target:256}])assert.throws(()=>analyzeExposure(args));
+console.log('PASS Attack Lab graph search, witness replay and invalid inputs');
