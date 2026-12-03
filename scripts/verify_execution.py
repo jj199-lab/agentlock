@@ -52,14 +52,18 @@ def state(block):
 
 check(read("chain-id") == "196", "wrong chain")
 receipt = json.loads(read("receipt", E["hash"], "--json"))
-tx = json.loads(read("tx", E["hash"], "--json"))
+tx = json.loads(read("rpc", "eth_getTransactionByHash", E["hash"]))
+check(isinstance(tx, dict), "missing transaction object")
+check(same(tx.get("hash"), E["hash"]), "transaction hash")
+check(number(tx["blockNumber"]) == number(E["block"]), "transaction block")
 check(number(receipt["status"]) == 1, "receipt reverted")
 for k in ("transactionHash", "from", "to"):
     check(same(receipt[k], {"transactionHash": E["hash"], "from": A, "to": V}[k]), k)
 for k in ("blockNumber", "gasUsed", "effectiveGasPrice"):
     check(number(receipt[k]) == number(E["block" if k == "blockNumber" else k]), k)
 check(number(receipt["gasUsed"]) * number(receipt["effectiveGasPrice"]) == number(E["feeWei"]), "fee")
-check(same(tx["from"], A) and same(tx["to"], V) and same(tx["input"], calldata(40, nonce=0)) and number(tx["value"]) == 0, "mined transaction calldata")
+check(same(tx.get("from"), A) and same(tx.get("to"), V) and same(tx.get("input"), calldata(40, nonce=0)) and number(tx["value"]) == 0, "mined transaction calldata")
+print("PASS receipt and standard RPC transaction object", flush=True)
 topic = local("keccak", "Executed(uint256,address,uint8,uint8)")
 word = lambda n: format(n, "064x")
 events = [l for l in receipt["logs"] if same(l["address"], V) and l["topics"] and same(l["topics"][0], topic)]
