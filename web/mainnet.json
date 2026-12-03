@@ -1,0 +1,74 @@
+{
+  "chainId": 196,
+  "source": "Operator browser journal; independent receipt verification pending",
+  "owner": "0x1c78d228f991310939e8a6d7bb1f3d608a2c31ca",
+  "agent": "0xad68b2bf371ac27488f358d4e2707f195e46584b",
+  "transistor": "0x6f1c85276258ac5a778778f73839c4ccf2b8b7fc",
+  "processor": "0x8d574785bf20248f6343ada7e651f798cd7d98a1",
+  "id": "1",
+  "target": "0xf21aa6a6f3515b3ba8f7c6df783e7a57cf3133b7",
+  "vault": "0xf631765a48f373b00cdb051248261a1488db2794",
+  "netlistHash": "0x5633c7db8b707da4b95bd88b2759eabec58873ea41c579ca1ccac442cc48c9a5",
+  "receipts": [
+    {
+      "step": 1,
+      "hash": "0x0806ee268d41cf6f4e57f7ce0ed2c9e2183eb4aeeb2049732f0d6b74a594901a",
+      "block": "0x49f2cad",
+      "gasUsed": "0xb539"
+    },
+    {
+      "step": 2,
+      "hash": "0x8e033ee82e958ee628875b9fab875f337cbb2ccd189abb05f4b1e34d737d4850",
+      "block": "0x49f2dc5",
+      "gasUsed": "0xb2809"
+    },
+    {
+      "step": 3,
+      "hash": "0x27b842d062058bf546bed96433e2547138616b38a7838e7f662e59cbc37d0584",
+      "block": "0x49f2e4b",
+      "gasUsed": "0xb539"
+    },
+    {
+      "step": 4,
+      "hash": "0x8b91478d3addcf97b44f515b637b5b9594d4d425466f03802a35604dac15a15b",
+      "block": "0x49f2ed5",
+      "gasUsed": "0x2b047"
+    },
+    {
+      "step": 5,
+      "hash": "0xed9b767db210f500cf625fb9d367061ef1c8dbd4ebda80f927de71faa5074a2c",
+      "block": "0x49f2f1d",
+      "gasUsed": "0x1878a"
+    },
+    {
+      "step": 6,
+      "hash": "0xf640af639512ff4776c60a7513a4ea335d10149503130c62a1f33bec08f9ce8f",
+      "block": "0x49f2f70",
+      "gasUsed": "0xcc904"
+    },
+    {
+      "step": 7,
+      "hash": "0x78a0827f2282ebce4b650152b317ff808e3f948d0559c4c73bf7f8def584ca7b",
+      "block": "0x49f2fb1",
+      "gasUsed": "0x2519b"
+    },
+    {
+      "step": 8,
+      "hash": "0x39a3cd9bda3623d2ffabffaefc7113d3b7bd3414bc38e4a1d026f2608304f614",
+      "block": "0x49f2fdf",
+      "gasUsed": "0xee527"
+    },
+    {
+      "step": 9,
+      "hash": "0x8dcf6c3d813ca135d0a5cb98853090c6dfaf53a8a448b4f7046527780de255ec",
+      "block": "0x49f3027",
+      "gasUsed": "0xb2d8"
+    },
+    {
+      "step": 10,
+      "hash": "0x9c0f924814d8112abfeb379cfae73020a32d639daec2199b956546014e2bec35",
+      "block": "0x49f3071",
+      "gasUsed": "0x524b"
+    }
+  ]
+}

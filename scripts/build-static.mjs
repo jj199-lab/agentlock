@@ -8,6 +8,6 @@ const signatures=['owner()','agent()','processor()','circuitId()','target()','re
 if(Object.keys(selectors).length!==signatures.length || signatures.some(s=>!/^0x[0-9a-f]{8}$/.test(selectors[s]??''))) throw new Error('Invalid ABI selectors');
 rmSync(out,{recursive:true,force:true});
 mkdirSync(out,{recursive:true});
-for(const f of ['index.html','style.css','app.mjs','codec.mjs','motion.mjs','mechanics.mjs','selectors.json','deploy.html','deploy.css','deploy.mjs'])copyFileSync(join(root,'web',f),join(out,f));
+for(const f of ['index.html','style.css','app.mjs','codec.mjs','motion.mjs','mechanics.mjs','selectors.json','deploy.html','deploy.css','deploy.mjs','mainnet.json'])copyFileSync(join(root,'web',f),join(out,f));
 writeFileSync(join(out,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n');
 console.log('Static site built in dist/');

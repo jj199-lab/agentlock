@@ -1,7 +1,8 @@
 import {address,word,addr,payment,execution,policy,decodeAddress} from './codec.mjs';
 const $=id=>document.getElementById(id);const sel=await fetch('/selectors.json').then(r=>r.json());let live=null,budget=100,nonce=0n,busy=false;
-const cases=[['Authorized payment',40,15],['Budget violation',255,15],['Recipient substitution',10,11],['Forbidden target',10,13],['Replay / invalid nonce',10,7],['Zero expenditure',0,15]];
-const rpc=(method,params=[])=>window.ethereum.request({method,params});
+const cases=[['Authorized payment',40,15],['Budget violation',255,15],['Recipient substitution',10,11],['Forbidden target',10,13],['Invalid future nonce',10,7],['Zero expenditure',0,15]];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));let last=0;let queue=Promise.resolve();
+const rpc=(method,params=[])=>{const job=queue.then(async()=>{await wait(Math.max(0,400-(Date.now()-last)));last=Date.now();return window.ethereum.request({method,params});});queue=job.catch(()=>{});return job;};
 const call=(to,data,block,from)=>rpc('eth_call',[{to,data,...(from?{from}:{})},block]);
 function log(t){const e=document.createElement('div');e.className='entry';e.textContent=t;$('activity').prepend(e);}
 function show(b,n,a){$('budget').textContent=b;$('nonce').textContent=n;$('active').textContent=a;}
