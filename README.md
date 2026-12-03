@@ -30,7 +30,7 @@ Local compiled-circuit replay, restricted-ABI JSON artifact verification and sev
 
 ## Candidate circuit optimization
 
-Six optimized policies passed 6,291,456 local conformance cases with zero decision/state mismatches. Baseline cap 255: 213→164 elements. Fork gas validation pending; deployed circuit unchanged. See docs/OPTIMIZATION.md.
+Six optimized policies passed 6,291,456 local conformance cases with zero decision/state mismatches. Baseline cap 255: 213→164 elements. Matched configurable-host fork benchmark: authorized 641,086 → 528,641 gas (17.54% reduction); exact budget 639,881 → 527,436; over-budget rejection 570,697 → 458,120 (19.73%). Six fork tests passed at b08b9ff; reverse-order measurements matched. These are call-region measurements, not transaction fees. The earlier 7.67× Solidity comparison uses a different host and is not directly comparable. Optimized circuit is fork-only. Deployed circuit unchanged. See docs/OPTIMIZATION.md.
 
 ## Reproduce
 

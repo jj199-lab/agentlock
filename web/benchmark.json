@@ -581,6 +581,44 @@
         "stateMismatches": 0
       }
     ],
-    "forkGasStatus": "pending"
+    "forkGasStatus": "passed",
+    "fork": {
+      "source": "Operator Foundry run at b08b9ff",
+      "chainId": 196,
+      "block": 77543004,
+      "passed": 6,
+      "failed": 0,
+      "circuitId": 1,
+      "netlistHash": "0x817ff3e7753fec86a5e7d33e3ce5d0fcedac76f8ad6ee7552b6c746f264b2854",
+      "measurement": "Matched configurable vault call-region; original deployed processor vs new fork processor; excludes registration and intrinsic gas",
+      "scenarios": [
+        {
+          "scenario": "Authorized payment",
+          "original": 641086,
+          "optimized": 528641,
+          "saved": 112445,
+          "reductionPercent": 17.53976845540224
+        },
+        {
+          "scenario": "Exact budget",
+          "original": 639881,
+          "optimized": 527436,
+          "saved": 112445,
+          "reductionPercent": 17.572798692256843
+        },
+        {
+          "scenario": "Over-budget rejection",
+          "original": 570697,
+          "optimized": 458120,
+          "saved": 112577,
+          "reductionPercent": 19.72622950532419
+        }
+      ],
+      "reverseOrderMatched": [
+        "Authorized payment",
+        "Over-budget rejection"
+      ],
+      "mainnetCandidateDeployed": false
+    }
   }
 }
