@@ -2,7 +2,7 @@
 
 Experimental X Layer / TapeOut hackathon prototype. Not audited; do not use for valuable assets.
 
-[Execution laboratory](https://agentlock.gavriil.workers.dev/) · [Policy Studio](https://agentlock.gavriil.workers.dev/policy.html) · [Mainnet execution receipt](https://www.okx.com/web3/explorer/xlayer/tx/0xf2f7a306502754e765994f0b93be8fd214a8bd2f22a60055dcdc9409b387ec84)
+[Execution laboratory](https://agentlock.gavriil.workers.dev/) · [Policy Studio](https://agentlock.gavriil.workers.dev/policy.html) · [Mainnet execution receipt](https://www.okx.com/web3/explorer/xlayer/tx/0xf2f7a306502754e765994f0b93be8fd214a8bd2f22a60055dcdc9409b387ec84) · [X / @AgentLockHQ](https://x.com/agentlockhq)
 
 ## What works
 
