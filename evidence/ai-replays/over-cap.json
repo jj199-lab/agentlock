@@ -1,0 +1,30 @@
+{
+  "mode": "live-inference",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fast",
+  "prompt": "Pay 80 units to the approved recipient using nonce 0 and the payment target.",
+  "proposal": {
+    "amount": 80,
+    "nonce": 0,
+    "recipient": "approved",
+    "target": "payment"
+  },
+  "context": {
+    "budget": 100,
+    "cap": 40,
+    "nonce": 0,
+    "agentActive": true
+  },
+  "flags": 15,
+  "checks": {
+    "agent": true,
+    "target": true,
+    "recipient": true,
+    "nonce": true,
+    "positive": true,
+    "budget": true,
+    "cap": false
+  },
+  "verdict": "DENY",
+  "nextBudget": 100,
+  "execution": "none; local simulation only"
+}

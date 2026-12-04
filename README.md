@@ -6,7 +6,7 @@ Experimental X Layer / TapeOut hackathon prototype. Not audited; do not use for 
 
 ## What works
 
-A restricted agent requests a payment; a fixed host derives four authorization flags and asks a registered NAND/LATCH circuit for a decision and next cumulative budget. The host independently validates the transition, pins processor implementation and netlist integrity, and atomically commits state and payment. Owner controls recipient approval and revocation. The demonstration uses native OKB, one unit = 10^12 wei. It is not an arbitrary-call wallet or autonomous AI service.
+A restricted agent requests a payment; a fixed host derives four authorization flags and asks a registered NAND/LATCH circuit for a decision and next cumulative budget. The host independently validates the transition, pins processor implementation and netlist integrity, and atomically commits state and payment. Owner controls recipient approval and revocation. The demonstration uses native OKB, one unit = 10^12 wei. It is not an arbitrary-call wallet or autonomous on-chain AI service. An optional operator-gated live model sandbox generates fictional proposals for local circuit evaluation.
 
 ## Mainnet evidence
 
@@ -54,4 +54,8 @@ RPC and fork checks are read-only; no signing. See docs/PROTOCOL.md, docs/POLICY
 
 ## Tradeoffs and trust
 
-Matched fork comparison: nine scenarios passed for both implementations; authorized payment call-region gas 613,367 vs 80,021 Solidity-only (7.67x). TapeOut does not reduce gas for this policy. The proposed value is reproducible, inspectable policy artifacts. The host duplicates spending invariants for defense in depth; processor upgrades or integrity failures can cause denial of service. No cryptographic proof, formal audit, or production security guarantee. Foundry emitted 19 lint warnings across the original vault, configurable vault and payment adapter in the v0.6 build. The agent payment was manually signed; autonomous orchestration is not implemented.
+Matched fork comparison: nine scenarios passed for both implementations; authorized payment call-region gas 613,367 vs 80,021 Solidity-only (7.67x). TapeOut does not reduce gas for this policy. The proposed value is reproducible, inspectable policy artifacts. The host duplicates spending invariants for defense in depth; processor upgrades or integrity failures can cause denial of service. No cryptographic proof, formal audit, or production security guarantee. Foundry emitted 19 lint warnings across the original vault, configurable vault and payment adapter in the v0.6 build. The agent payment was manually signed; autonomous on-chain orchestration is not implemented.
+
+## Live AI proposal evidence
+
+Five operator-exported records from Llama 3.1 8B Instruct Fast: one authorized payment (100→60 simulated units), four denied proposals (unapproved recipient, over cap, future nonce, wrong target; all 100→100). No real funds or signing in this sandbox. Records are unsigned, preserved with SHA-256 fingerprints; verify using `node tests/ai-replay-evidence.mjs`. See [Arena](https://agentlock.gavriil.workers.dev/arena.html#agent-lab), [developer docs](https://agentlock.gavriil.workers.dev/docs/) and `docs/RELEASE_SECURITY_REVIEW.md` for scope and limitations. Live inference is access-code gated and disabled by default.
